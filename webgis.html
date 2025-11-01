@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basemap Viewer with Coordinates</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="webgis_style.css" />
+
+  <!-- Font Awesome for Social Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-p+1hCdpNQ9E4G6ekO1mA8CQmAOuXoEAXGv2TQozBG5+92pK3Q5XcVQCEEUWZDXPZxYB9ZTAvjcy6/AgG1z9x6w=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <ul class="nav-list">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="services.html">Solutions</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="webgis.html">Tech Insights</a></li>
+        <li><a href="contact.html">Ping Us</a></li>
+      </ul>
+    </nav>
+
+    <h1>Basemap Viewer</h1>
+  </header>
+
+  <!-- ===== MAIN SECTION ===== -->
+  <main class="main-layout">
+
+    <!-- === SIDEBAR for Map Controls === -->
+    <aside class="sidebar" aria-label="Map Controls">
+
+      <section class="map-selector" aria-labelledby="map-options-title">
+        <h2 id="map-options-title">Basemap Options</h2>
+        <ul>
+          <li><label><input type="radio" name="map" checked> OpenStreetMap</label></li>
+          <li><label><input type="radio" name="map"> Google Maps</label></li>
+          <li><label><input type="radio" name="map"> Esri Satellite</label></li>
+          <li><label><input type="radio" name="map"> Mapbox</label></li>
+        </ul>
+      </section>
+
+      <section class="map-layer" aria-labelledby="map-layer-title">
+        <h2 id="map-layer-title">Map Layers</h2>
+        <ul>
+          <li><label><input type="radio" name="layer" checked> Roads</label></li>
+          <li><label><input type="radio" name="layer"> Buildings</label></li>
+          <li><label><input type="radio" name="layer"> Forest</label></li>
+          <li><label><input type="radio" name="layer"> Industrial Zones</label></li>
+        </ul>
+      </section>
+
+      <!-- === SPATIAL ANALYSIS SECTION === -->
+      <section class="spatial-analysis" aria-labelledby="analysis-title">
+        <h2 id="analysis-title">Spatial Analysis</h2>
+
+        <label for="analysis-select">Choose an analysis type:</label>
+        <select id="analysis-select" name="analysis">
+          <option value="" disabled selected>Select an option</option>
+          <option value="buffer">Buffer Analysis</option>
+          <option value="overlay">Overlay Analysis</option>
+          <option value="network">Network Analysis</option>
+          <option value="heatmap">Heat Map</option>
+          <option value="proximity">Proximity Analysis</option>
+        </select>
+
+        <button id="run-analysis-btn">Run Analysis</button>
+      </section>
+    </aside>
+
+    <!-- === MAP DISPLAY AREA === -->
+    <section class="map-container">
+
+      <!-- MAP IFRAMES -->
+      <iframe 
+        src="https://www.openstreetmap.org/export/embed.html?bbox=3.04%2C36.73%2C3.08%2C36.77&layer=mapnik" 
+        title="OpenStreetMap">
+      </iframe>
+
+      <iframe 
+        src="https://www.google.com/maps?q=Algeria&output=embed" 
+        title="Google Maps">
+      </iframe>
+
+      <iframe 
+        src="https://www.arcgis.com/apps/mapviewer/index.html?webmap=5b9ea5b9ef974d71a31b37a15d7b46cf" 
+        title="Esri Satellite">
+      </iframe>
+
+      <iframe 
+        src="https://api.mapbox.com/styles/v1/mapbox/satellite-v9.html?title=false&access_token=YOUR_MAPBOX_TOKEN" 
+        title="Mapbox">
+      </iframe>
+
+      <!-- Measure Tool Overlay -->
+      <div class="measure-tool">
+        <h3>Measure Tool</h3>
+        <label for="measure-type">Choose a type:</label>
+        <select id="measure-type">
+          <option value="" disabled selected>Select</option>
+          <option value="length">Length</option>
+          <option value="area">Surface</option>
+        </select>
+
+        <div class="measure-inputs">
+          <label for="start-point">Start Point</label>
+          <input type="text" id="start-point" placeholder="Lat, Lon">
+
+          <label for="end-point">End Point</label>
+          <input type="text" id="end-point" placeholder="Lat, Lon">
+        </div>
+
+        <button class="measure-btn">Measure</button>
+
+        <div class="measure-result">
+          <p><strong>Result:</strong> <span id="result-value">—</span></p>
+        </div>
+      </div>
+
+      <!-- Coordinate Reader -->
+      <div class="coordinate-reader" role="contentinfo">
+        <p>Coordinates: <span id="latitude">36.75</span>, <span id="longitude">3.06</span></p>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <time datetime="2025">2025</time> Planora. All rights reserved.</p>
+
+      <ul class="hero-social-links">
+        <li><a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" style="font-size: 25px; color: #0416a0;"></i></a></li>
+        <li><a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter" style="font-size: 25px; color: #38bdf8;"></i></a></li>
+        <li><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" style="font-size: 25px; color: #ee6503;"></i></a></li>
+        <li><a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" style="font-size: 25px; color: #2504c9;"></i></a></li>
+        <li><a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube" style="font-size: 25px; color: #f30303;"></i></a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

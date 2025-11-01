@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Planora Web Agency — Building scalable, future-ready digital experiences and web solutions." />
+  <title>PLANORA - Web Agency</title>
+
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="/Final Project/01-HTML+CSS Final Projects/CSS Files/index_style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-pb3VMR+X8D1m7Wf+XzP9rLhH9QbDkXSmh8z1sQ9Xz0hXGQ5y3G5zRpF7Xkq2xybxTQmVY/6FxXYp6V9gZr9eQ==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Planora Web Agency Home">
+        <img 
+          src="/Final Project/01-HTML+CSS Final Projects/Medias/images/logo PNG.png" 
+          alt="Planora Web Agency Logo"
+          width="160"
+          height="auto"
+        />
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="services.html">Solutions</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="webgis.html">Tech Insights</a></li>
+          <li><a href="contact.html">Ping Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="contact-form">
+  <h3>Send Us a Message</h3>
+  <form action="#" method="post">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" placeholder="Your Email" required>
+
+    <label for="service">Select a Service</label>
+    <select id="service" name="service" required>
+      <option value="" disabled selected>Choose a service...</option>
+      <option value="interactive_excel_dashboard">Interactive Excel Dashboards</option>
+      <option value="interactive_web_dashboard">Interactive Web Dashboards</option>
+      <option value="custom_web_application">Custom Web Applications</option>
+      <option value="gis_remote_sensing">GIS & Remote Sensing Analysis</option>
+      <option value="cartography_cad">Cartography & CAD Project Management</option>
+      <option value="qfield_qgis">Data Collection with QField & QGIS</option>
+    </select>
+
+    <label for="subject">Subject</label>
+    <input type="text" id="subject" name="subject" placeholder="Subject" required>
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="6" placeholder="Type your message here..." required></textarea>
+
+    <button type="submit" class="btn btn-primary">Send Message</button>
+  </form>
+
+  <!-- Optional Map Section -->
+    <div class="contact-map">
+      <h3>Our Location</h3>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d295.3732380671707!2d6.159228375159875!3d35.53806288194967!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12f41168e3031543%3A0x62cdc9e618adc76e!2sGEOmatika%20LBC!5e0!3m2!1sen!2sdz!4v1760932298112!5m2!1sen!2sdz" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <time datetime="2025">2025</time> Planora. All rights reserved.</p>
+
+      <!-- Add Social Media Icons -->
+  <ul class="hero-social-links">
+  <li><a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" style="font-size: 25px; color: #0416a0;"></i></a></li>
+  <li><a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter" style="font-size: 25px; color: #38bdf8;"></i></a></li>
+  <li><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" style="font-size: 25px; color: #ee6503;"></i></a></li>
+  <li><a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" style="font-size: 25px; color: #2504c9;"></i></a></li>
+  <li><a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube" style="font-size: 25px; color: #f30303;"></i></a></li>
+</ul>
+</div>
+  </footer>
+</body>
+</html>
+
+
